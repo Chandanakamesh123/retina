@@ -1,0 +1,21 @@
+quality:
+  min_sharpness: 15.0      # variance of Laplacian inside the fundus; tune on EyeQ or your own data
+  brightness_range: [40, 200]
+  min_fov_ratio: 0.5
+uncertainty:
+  ensemble_size: 5
+  aleatoric_threshold: 0.35   # tune on validation set
+  epistemic_threshold: 0.15
+conformal:
+  alpha: 0.10                 # target 90% coverage
+  alpha_urgent: 0.02          # stricter for sight-threatening classes
+  class_conditional: true
+triage:
+  urgent_classes: ["PDR", "Glaucoma"]
+  normal_class: "Normal"
+model:
+  backbone: vit_large_patch16_224
+  retfound_checkpoint: null   # path to the RETFound weights you downloaded
+  lora_r: 8
+  lora_alpha: 16
+  loss: focal
